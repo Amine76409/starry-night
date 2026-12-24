@@ -26,29 +26,24 @@ class App:
         self.root = tk.Tk()
         self.root.title("Starry Night — ASCII")
         self.root.configure(bg=FOND)
-        self.lettres = Lettres(TAILLE_LETTRE)
-        taille = (COLS * self.lettres.larg, ROWS * self.lettres.haut)
-        self.peinture = Peinture(*taille)
+        self.toile = tk.Label(self.root, bd=0, bg=FOND)
+        self.toile.pack(expand=True)
         self.huile = False        # False = lettres, True = peinture à l'huile
-        self.photo = ImageTk.PhotoImage("RGB", taille)
-        self.toile = tk.Label(self.root, image=self.photo, bd=0, bg=FOND)
-        self.toile.pack()
+        self.plein_ecran = False
         # Les touches : chaque lettre lance une action
-        self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
+        self.touches = {"n": self.changer_heure, "f11": self.changer_ecran, "m": lambda: self.changer("Meteo"),
                         "x": lambda: self.dire(self.souvenirs.photo(self.image)),
                         "g": lambda: self.dire(self.souvenirs.filmer()),
                         "p": self.changer_mode, "s": lambda: self.dire(self.musique.basculer(self.monde.t)),
                         "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
-        self.monde = Monde(COLS, ROWS)
         self.style = Style()
         self.musique = Musique()
         self.souvenirs = Souvenirs()
         self.image = None         # la dernière image affichée
-        self.grille = Grille(COLS, ROWS)
-        self.couches = [Couche(self.monde) for Couche in COUCHES]
-        self.apparition = self.grille.hasard.random((ROWS, COLS)) * 0.8 + self.grille.Y * 0.2
+        self.monde = None
+        self.construire(COLS, ROWS, TAILLE_LETTRE)
         self.toile.bind("<Motion>", self.on_souris)
         self.toile.bind("<Leave>", self.on_sortie)
         self.toile.bind("<Button-1>", lambda e: self.prevenir("clic", e))
@@ -56,6 +51,35 @@ class App:
         self.tick()
         self.root.mainloop()
         self.musique.arreter()
+
+    def construire(self, cols, rows, taille_lettre):
+        """Prépare le tableau pour une taille de fenêtre."""
+        avant = self.monde
+        self.monde = Monde(cols, rows)
+        if avant:                         # on garde l'heure et l'ambiance
+            self.monde.debut, self.monde.t = avant.debut, avant.t
+            self.monde.ambiance = avant.ambiance
+        else:
+            self.couches = [Couche(self.monde) for Couche in COUCHES]
+        self.lettres = Lettres(taille_lettre)
+        self.grille = Grille(cols, rows)
+        self.apparition = self.grille.hasard.random((rows, cols)) * 0.8 + self.grille.Y * 0.2
+        taille = (cols * self.lettres.larg, rows * self.lettres.haut)
+        self.peinture = Peinture(*taille)
+        self.photo = ImageTk.PhotoImage("RGB", taille)
+        self.toile.configure(image=self.photo)
+
+    def changer_ecran(self):
+        self.plein_ecran = not self.plein_ecran
+        self.root.attributes("-fullscreen", self.plein_ecran)
+        if self.plein_ecran:
+            # Des lettres plus grandes, juste assez pour remplir l'écran
+            larg, haut = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+            taille = max(8, round(TAILLE_LETTRE * larg / (COLS * Lettres(TAILLE_LETTRE).larg)))
+            essai = Lettres(taille)
+            self.construire(-(-larg // essai.larg), -(-haut // essai.haut), taille)
+        else:
+            self.construire(COLS, ROWS, TAILLE_LETTRE)
 
     def on_touche(self, event):
         ciel = self.couche("Constellation")
