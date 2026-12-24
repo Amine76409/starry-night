@@ -31,3 +31,9 @@ STARS = [
 ]
 
 MOON = (0.88, 0.13, 0.07)  # (x, y, rayon)
+
+# ---------------- La grille ----------------
+# X et Y vont de 0 à 1 (Y vers le bas)
+X, Y = np.meshgrid((np.arange(COLS) + 0.5) / COLS, (np.arange(ROWS) + 0.5) / ROWS)
+ASPECT = COLS / (ROWS * CHAR_RATIO)   # largeur / hauteur réelle de l'image
+PX = X * ASPECT                       # X corrigé pour avoir des cercles ronds
