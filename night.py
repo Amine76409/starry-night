@@ -37,3 +37,6 @@ MOON = (0.88, 0.13, 0.07)  # (x, y, rayon)
 X, Y = np.meshgrid((np.arange(COLS) + 0.5) / COLS, (np.arange(ROWS) + 0.5) / ROWS)
 ASPECT = COLS / (ROWS * CHAR_RATIO)   # largeur / hauteur réelle de l'image
 PX = X * ASPECT                       # X corrigé pour avoir des cercles ronds
+
+rng = np.random.default_rng(7)
+REVEAL = rng.random((ROWS, COLS)) * 0.8 + Y * 0.2   # ordre d'apparition des cases
