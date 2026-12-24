@@ -129,4 +129,7 @@ def paint(u, v, t, z):
     chars = np.where(cypress, np.where(tree_wave > 0.5, ")", "("), chars)
     color = np.where(cypress[..., None], mix((30, 60, 35), (95, 125, 60), tree_wave), color)
 
+    # 6) Apparition progressive au début
+    hidden = REVEAL > z
+    chars = np.where(hidden, " ", chars)
     return chars, color
