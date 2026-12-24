@@ -117,4 +117,8 @@ def paint(u, v, t, z):
         color = np.where(house[..., None], np.array((45, 55, 90)), color)
         chars = np.where(window, "o", chars)
         color = np.where(window[..., None], np.array((240, 200, 80)), color)
+    steeple = (np.abs(X - 0.56) < 0.006 + (Y - 0.60) * 0.05) & (Y > 0.60) & (Y < 0.85)
+    chars = np.where(steeple, "A", chars)
+    color = np.where(steeple[..., None], np.array((60, 70, 110)), color)
+
     return chars, color
