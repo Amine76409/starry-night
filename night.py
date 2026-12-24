@@ -133,3 +133,15 @@ def paint(u, v, t, z):
     hidden = REVEAL > z
     chars = np.where(hidden, " ", chars)
     return chars, color
+
+
+class App:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("Starry Night — ASCII")
+        self.root.configure(bg="#05070f")
+        self.text = tk.Text(self.root, width=COLS, height=ROWS, bg="#05070f",
+                            font=FONT, bd=0, highlightthickness=0, wrap="none")
+        self.text.pack(padx=10, pady=10)
+        self.root.bind("<Escape>", lambda e: self.root.destroy())
+        self.root.mainloop()
