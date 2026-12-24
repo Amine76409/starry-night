@@ -17,6 +17,7 @@ from musique import Musique
 from peinture import Peinture
 from reglages import COLS, FOND, FPS, REVEAL_TIME, ROWS, TAILLE_LETTRE
 from rendu import Lettres
+from souvenirs import Souvenirs
 from styles import Style
 
 
@@ -34,6 +35,8 @@ class App:
         self.toile.pack()
         # Les touches : chaque lettre lance une action
         self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
+                        "x": lambda: self.dire(self.souvenirs.photo(self.image)),
+                        "g": lambda: self.dire(self.souvenirs.filmer()),
                         "p": self.changer_mode, "s": lambda: self.dire(self.musique.basculer(self.monde.t)),
                         "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
@@ -41,6 +44,8 @@ class App:
         self.monde = Monde(COLS, ROWS)
         self.style = Style()
         self.musique = Musique()
+        self.souvenirs = Souvenirs()
+        self.image = None         # la dernière image affichée
         self.grille = Grille(COLS, ROWS)
         self.couches = [Couche(self.monde) for Couche in COUCHES]
         self.apparition = self.grille.hasard.random((ROWS, COLS)) * 0.8 + self.grille.Y * 0.2
@@ -114,6 +119,8 @@ class App:
         else:
             image = self.lettres.image(self.grille.chars, color)
         self.photo.paste(image)
+        self.image = image
+        self.souvenirs.image(image)
 
     def tick(self):
         debut = time.perf_counter()
