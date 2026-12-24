@@ -1,10 +1,11 @@
 """Tous les réglages du tableau, au même endroit."""
 
-COLS, ROWS = 150, 52      # taille de l'image en caractères
+COLS, ROWS = 170, 56      # taille de l'image en caractères
 FPS = 15                  # images par seconde
 CHAR_RATIO = 2.0          # un caractère est ~2 fois plus haut que large
 REVEAL_TIME = 3.0         # durée de l'apparition au début (secondes)
-FONT = ("Consolas", 9)
+TAILLE_LETTRE = 12        # hauteur des lettres, en pixels
+FOND = "#05070f"
 
 # Tourbillons du ciel : (centre x, centre y, rayon, force, vitesse)
 SWIRLS = [
