@@ -2,12 +2,14 @@
 
 import time
 
+from ambiance import Ambiance
 from vent import Vent
 
 
 class Monde:
     def __init__(self, cols, rows):
         self.vent = Vent(cols, rows)
+        self.ambiance = Ambiance()
         self.souris = None    # position de la souris (0 à 1), ou None
         self.debut = time.perf_counter()
         self.t = 0.0          # temps écoulé, en secondes
@@ -19,6 +21,7 @@ class Monde:
         self.dt = min(t - self.t, 0.1)
         self.t = t
         self.vent.avancer(self.dt)
+        self.ambiance.avancer(self.dt)
 
     def bouger_souris(self, x, y):
         """La souris traverse le tableau : elle fait du vent."""

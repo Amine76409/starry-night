@@ -32,6 +32,7 @@ class Etoiles:
             rings = 0.5 + 0.5 * np.sin(d * 120 - monde.t * 3)
             halo = np.clip(1 - d / (r * 2.6), 0, 1) ** 0.7
             glow[zone] = np.maximum(glow[zone], halo * (0.55 + 0.45 * rings))
+        glow *= 0.35 + 0.65 * monde.ambiance.etoiles      # le jour, elles pâlissent
         g.color[:] = mix(g.color, (240, 215, 90), glow * 1.3)
         niveau = np.clip((glow * 10).astype(int), 0, 9)
         fort = glow > 0.45

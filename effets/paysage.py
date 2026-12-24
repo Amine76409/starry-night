@@ -18,7 +18,7 @@ class Collines:
         sol = g.Y > ligne_horizon(g.X)
         wave = 0.5 + 0.5 * np.sin(g.X * 40 + g.Y * 25 - monde.t)
         lettres = np.where(wave > 0.5, code("~"), code("_"))
-        g.poser(sol, lettres, mix((20, 40, 70), (50, 80, 110), wave))
+        g.poser(sol, lettres, mix((20, 40, 70), (50, 80, 110), wave) * monde.ambiance.sol)
 
 
 class Village:
@@ -53,4 +53,4 @@ class Cypres:
         arbre = np.abs(g.X - 0.16 - 0.02 * np.sin(g.Y * 12 + t * 0.5)) < largeur
         wave = 0.5 + 0.5 * np.sin(g.Y * 60 + g.X * 30 - t * 2)
         lettres = np.where(wave > 0.5, code(")"), code("("))
-        g.poser(arbre, lettres, mix((30, 60, 35), (95, 125, 60), wave))
+        g.poser(arbre, lettres, mix((30, 60, 35), (95, 125, 60), wave) * monde.ambiance.sol)

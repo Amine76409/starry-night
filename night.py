@@ -27,6 +27,9 @@ class App:
         self.photo = ImageTk.PhotoImage("RGB", taille)
         self.toile = tk.Label(self.root, image=self.photo, bd=0, bg=FOND)
         self.toile.pack()
+        # Les touches : chaque lettre lance une action
+        self.touches = {"n": self.changer_heure}
+        self.root.bind("<Key>", self.on_touche)
         self.root.bind("<Escape>", lambda e: self.root.destroy())
         self.monde = Monde(COLS, ROWS)
         self.grille = Grille(COLS, ROWS)
@@ -38,6 +41,18 @@ class App:
         self.toile.bind("<Button-3>", lambda e: self.prevenir("clic_droit", e))
         self.tick()
         self.root.mainloop()
+
+    def on_touche(self, event):
+        action = self.touches.get(event.keysym.lower())
+        if action:
+            action()
+
+    def changer_heure(self):
+        self.dire(self.monde.ambiance.suivante())
+
+    def dire(self, texte):
+        """Écrit un petit message dans le titre de la fenêtre."""
+        self.root.title(f"Starry Night — {texte}")
 
     def on_souris(self, event):
         self.monde.bouger_souris(event.x / self.toile.winfo_width(),
