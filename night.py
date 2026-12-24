@@ -28,7 +28,8 @@ class App:
         self.toile = tk.Label(self.root, image=self.photo, bd=0, bg=FOND)
         self.toile.pack()
         # Les touches : chaque lettre lance une action
-        self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo")}
+        self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
+                        "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
         self.root.bind("<Escape>", lambda e: self.root.destroy())
         self.monde = Monde(COLS, ROWS)
