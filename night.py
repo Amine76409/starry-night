@@ -9,28 +9,7 @@ import tkinter as tk
 
 import numpy as np
 
-# ---------------- Réglages ----------------
-COLS, ROWS = 150, 52      # taille de l'image en caractères
-FPS = 15                  # images par seconde
-CHAR_RATIO = 2.0          # un caractère est ~2 fois plus haut que large
-REVEAL_TIME = 3.0         # durée de l'apparition au début (secondes)
-FONT = ("Consolas", 9)
-
-# Tourbillons du ciel : (centre x, centre y, rayon, force, vitesse)
-SWIRLS = [
-    (0.45, 0.30, 0.20, 5.0, 0.6),   # le grand tourbillon du milieu
-    (0.65, 0.38, 0.12, -4.0, 0.8),  # le petit, qui tourne dans l'autre sens
-    (0.25, 0.22, 0.10, 3.5, 1.0),
-]
-
-# Étoiles : (x, y, rayon)
-STARS = [
-    (0.08, 0.10, 0.030), (0.26, 0.07, 0.025), (0.52, 0.08, 0.028),
-    (0.70, 0.12, 0.032), (0.22, 0.42, 0.026), (0.78, 0.30, 0.040),
-    (0.42, 0.50, 0.022), (0.96, 0.42, 0.028), (0.60, 0.55, 0.020),
-]
-
-MOON = (0.88, 0.13, 0.07)  # (x, y, rayon)
+from reglages import (CHAR_RATIO, COLS, FONT, FPS, MOON, REVEAL_TIME, ROWS, STARS, SWIRLS)
 
 # ---------------- La grille ----------------
 # X et Y vont de 0 à 1 (Y vers le bas)
