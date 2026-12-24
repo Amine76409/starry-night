@@ -34,7 +34,7 @@ class App:
         self.toile.pack()
         # Les touches : chaque lettre lance une action
         self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
-                        "p": self.changer_mode, "s": lambda: self.dire(self.musique.basculer()),
+                        "p": self.changer_mode, "s": lambda: self.dire(self.musique.basculer(self.monde.t)),
                         "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
@@ -118,6 +118,7 @@ class App:
     def tick(self):
         debut = time.perf_counter()
         self.monde.avancer()
+        self.monde.musique = self.musique.force(self.monde.t)
         self.peindre()
         self.afficher()
         passe = time.perf_counter() - debut

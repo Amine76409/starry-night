@@ -34,10 +34,10 @@ class Etoiles:
             zone = g.zone(x, y, r * 2.6)
             d = np.hypot(g.PX[zone] - x * g.aspect, g.Y[zone] - y)
             rings = 0.5 + 0.5 * np.sin(d * 120 - monde.t * 3)
-            halo = np.clip(1 - d / (r * 2.6), 0, 1) ** 0.7
+            halo = np.clip(1 - d / (r * 2.6), 0, 1) ** (0.7 - 0.35 * monde.musique)
             glow[zone] = np.maximum(glow[zone], halo * (0.55 + 0.45 * rings))
         glow *= 0.35 + 0.65 * monde.ambiance.etoiles      # le jour, elles pâlissent
-        g.color[:] = mix(g.color, (240, 215, 90), glow * 1.3)
+        g.color[:] = mix(g.color, (240, 215, 90), glow * (1.3 + 0.5 * monde.musique))
         niveau = np.clip((glow * 10).astype(int), 0, 9)
         fort = glow > 0.45
         g.chars[fort] = NIVEAUX[niveau][fort]

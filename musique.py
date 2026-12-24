@@ -55,17 +55,31 @@ class Musique:
     def __init__(self):
         self.fichier = None
         self.joue = False
+        self.depart = 0.0
+        self.duree = len(ACCORDS) * MESURE
+        self.volumes = np.zeros(1)
 
     def preparer(self):
+        piste = composer()
         self.fichier = Path(tempfile.gettempdir()) / "starry_night.wav"
-        son = (composer() * 32767).astype("<i2")
+        son = (piste * 32767).astype("<i2")
+        # Le volume, 20 fois par seconde
+        tranches = np.abs(piste[: len(piste) // (HZ // 20) * (HZ // 20)]).reshape(-1, HZ // 20).mean(1)
+        self.volumes = (tranches - tranches.min()) / (tranches.max() - tranches.min())
         with wave.open(str(self.fichier), "wb") as f:
             f.setnchannels(1)
             f.setsampwidth(2)
             f.setframerate(HZ)
             f.writeframes(son.tobytes())
 
-    def basculer(self):
+    def force(self, t):
+        """Le volume en ce moment (0 à 1) : sert à faire danser le ciel."""
+        if not self.joue:
+            return 0.0
+        place = (t - self.depart) % self.duree
+        return float(self.volumes[int(place * 20) % len(self.volumes)])
+
+    def basculer(self, t=0.0):
         if winsound is None:
             return "la musique marche seulement sur Windows"
         if self.joue:
@@ -75,6 +89,7 @@ class Musique:
             self.preparer()
         winsound.PlaySound(str(self.fichier), winsound.SND_ASYNC | winsound.SND_LOOP | winsound.SND_FILENAME)
         self.joue = True
+        self.depart = t
         return "musique"
 
     def arreter(self):

@@ -10,6 +10,7 @@ class Monde:
     def __init__(self, cols, rows):
         self.vent = Vent(cols, rows)
         self.ambiance = Ambiance()
+        self.musique = 0.0    # volume de la musique (0 à 1)
         self.camera = 0.0     # -1 = on regarde à gauche, 1 = à droite
         self.souris = None    # position de la souris (0 à 1), ou None
         self.debut = time.perf_counter()
