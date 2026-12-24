@@ -84,4 +84,12 @@ def paint(u, v, t, z):
     color = mix((25, 55, 135), (100, 155, 230), wave)
     color = mix(color, (170, 205, 235), (wave - 0.8) * 4)   # reflets clairs
 
+    # 2) Étoiles et lune : un cœur jaune + des halos qui pulsent
+    glow = np.zeros_like(u)
+    for sx, sy, r in STARS + [MOON]:
+        d = dist(sx, sy)
+        rings = 0.5 + 0.5 * np.sin(d * 120 - t * 3)
+        halo = np.clip(1 - d / (r * 2.6), 0, 1) ** 0.7
+        glow = np.maximum(glow, halo * (0.55 + 0.45 * rings))
+    color = mix(color, (240, 215, 90), glow * 1.3)
     return chars, color
