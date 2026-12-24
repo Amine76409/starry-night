@@ -63,3 +63,19 @@ def stroke_chars(phase):
     angle = (np.arctan2(gy, gx) + np.pi / 2) % np.pi      # sens du trait
     idx = np.round(angle / (np.pi / 4)).astype(int) % 4
     return np.array(["-", "\\", "|", "/"])[idx]
+
+
+def paint(u, v, t, z):
+    """Calcule une image : renvoie (caractères, couleurs RGB)."""
+    # 1) Le ciel : on tord l'espace autour de chaque tourbillon
+    uu, vv = u.copy(), v.copy()
+    for cx, cy, r, force, speed in SWIRLS:
+        dx = uu - cx * ASPECT
+        dy = vv - cy
+        g = np.exp(-(dx * dx + dy * dy) / (r * r))
+        th = g * (force + 0.6 * np.sin(t * speed))
+        c, s = np.cos(th), np.sin(th)
+        uu = cx * ASPECT + c * dx - s * dy
+        vv = cy + s * dx + c * dy
+
+    return chars, color
