@@ -55,3 +55,11 @@ def mix(c1, c2, a):
     """Mélange deux couleurs RGB selon a (0 = c1, 1 = c2)."""
     a = np.clip(a, 0, 1)[..., None]
     return np.array(c1) * (1 - a) + np.array(c2) * a
+
+
+def stroke_chars(phase):
+    """Choisit - / | \\ selon le sens des coups de pinceau."""
+    gy, gx = np.gradient(phase, 1 / ROWS, ASPECT / COLS)
+    angle = (np.arctan2(gy, gx) + np.pi / 2) % np.pi      # sens du trait
+    idx = np.round(angle / (np.pi / 4)).astype(int) % 4
+    return np.array(["-", "\\", "|", "/"])[idx]
