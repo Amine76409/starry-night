@@ -28,7 +28,7 @@ class App:
         self.toile = tk.Label(self.root, image=self.photo, bd=0, bg=FOND)
         self.toile.pack()
         # Les touches : chaque lettre lance une action
-        self.touches = {"n": self.changer_heure}
+        self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo")}
         self.root.bind("<Key>", self.on_touche)
         self.root.bind("<Escape>", lambda e: self.root.destroy())
         self.monde = Monde(COLS, ROWS)
@@ -49,6 +49,13 @@ class App:
 
     def changer_heure(self):
         self.dire(self.monde.ambiance.suivante())
+
+    def couche(self, nom):
+        """Retrouve une couche par son nom."""
+        return next(c for c in self.couches if type(c).__name__ == nom)
+
+    def changer(self, nom):
+        self.dire(self.couche(nom).suivant(self.monde))
 
     def dire(self, texte):
         """Écrit un petit message dans le titre de la fenêtre."""

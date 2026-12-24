@@ -7,6 +7,7 @@ from effets.filantes import Filantes
 from effets.fumee import Fumee
 from effets.lucioles import Lucioles
 from effets.riviere import Riviere
+from effets.meteo import Meteo
 
 COUCHES = [
     Ciel,
@@ -18,4 +19,5 @@ COUCHES = [
     Fumee,
     Cypres,
     Lucioles,
+    Meteo,
 ]
