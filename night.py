@@ -13,6 +13,7 @@ from PIL import ImageTk
 from effets import COUCHES
 from grille import Grille
 from monde import Monde
+from peinture import Peinture
 from reglages import COLS, FOND, FPS, REVEAL_TIME, ROWS, TAILLE_LETTRE
 from rendu import Lettres
 from styles import Style
@@ -25,12 +26,14 @@ class App:
         self.root.configure(bg=FOND)
         self.lettres = Lettres(TAILLE_LETTRE)
         taille = (COLS * self.lettres.larg, ROWS * self.lettres.haut)
+        self.peinture = Peinture(*taille)
+        self.huile = False        # False = lettres, True = peinture à l'huile
         self.photo = ImageTk.PhotoImage("RGB", taille)
         self.toile = tk.Label(self.root, image=self.photo, bd=0, bg=FOND)
         self.toile.pack()
         # Les touches : chaque lettre lance une action
         self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
-                        "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
+                        "p": self.changer_mode, "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
         self.monde = Monde(COLS, ROWS)
@@ -56,6 +59,10 @@ class App:
 
     def changer_heure(self):
         self.dire(self.monde.ambiance.suivante())
+
+    def changer_mode(self):
+        self.huile = not self.huile
+        self.dire("peinture à l'huile" if self.huile else "ASCII")
 
     def ecrire(self):
         self.couche("Constellation").ecriture = True
@@ -96,7 +103,11 @@ class App:
 
     def afficher(self):
         color = self.style.appliquer(self.grille.color)
-        self.photo.paste(self.lettres.image(self.grille.chars, color))
+        if self.huile:
+            image = self.peinture.image(self.grille.angle, color)
+        else:
+            image = self.lettres.image(self.grille.chars, color)
+        self.photo.paste(image)
 
     def tick(self):
         debut = time.perf_counter()

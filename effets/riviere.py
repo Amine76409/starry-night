@@ -14,6 +14,7 @@ class Riviere:
     def dessiner(self, g, monde):
         t = monde.t
         debut = int(self.HAUT * g.rows)
+        g.angle[debut:] = 0
         for ligne in range(debut, g.rows):
             loin = (ligne - debut) / max(1, g.rows - debut)
             # Plus on descend, plus on voit haut dans le ciel, et plus ça ondule

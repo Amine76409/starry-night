@@ -40,6 +40,7 @@ class Ciel:
         # Le sens du trait : - / | \\
         gy, gx = np.gradient(phase, 1 / g.rows, g.aspect / g.cols)
         angle = (np.arctan2(gy, gx) + np.pi / 2) % np.pi
+        g.angle[:] = angle
         sombre, clair, reflet = monde.ambiance.ciel
         g.chars[:] = TRAITS[np.round(angle / (np.pi / 4)).astype(int) % 4]
         color = mix(sombre, clair, wave)

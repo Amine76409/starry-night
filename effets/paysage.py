@@ -16,6 +16,7 @@ class Collines:
 
     def dessiner(self, g, monde):
         sol = g.Y > ligne_horizon(g.X)
+        g.angle[sol] = 0.3 * np.cos(g.X * 7)[sol]
         wave = 0.5 + 0.5 * np.sin(g.X * 40 + g.Y * 25 - monde.t)
         lettres = np.where(wave > 0.5, code("~"), code("_"))
         g.poser(sol, lettres, mix((20, 40, 70), (50, 80, 110), wave) * monde.ambiance.sol)
@@ -56,6 +57,7 @@ class Cypres:
         largeur = 0.075 * np.clip((g.Y - 0.04) / 0.96, 0, 1) ** 0.8
         largeur = largeur * (1 + 0.25 * np.sin(g.Y * 40 + t * 0.8))
         arbre = np.abs(g.X - 0.16 - 0.02 * np.sin(g.Y * 12 + t * 0.5) - self.pli * (1 - g.Y) ** 2) < largeur
+        g.angle[arbre] = (np.pi / 2 + 0.4 * np.sin(g.Y * 40 + t))[arbre]
         wave = 0.5 + 0.5 * np.sin(g.Y * 60 + g.X * 30 - t * 2)
         lettres = np.where(wave > 0.5, code(")"), code("("))
         g.poser(arbre, lettres, mix((30, 60, 35), (95, 125, 60), wave) * monde.ambiance.sol)

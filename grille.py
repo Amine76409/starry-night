@@ -23,6 +23,7 @@ class Grille:
         self.PX = self.X * self.aspect             # X corrigé : les cercles sont ronds
         self.hasard = np.random.default_rng(7)
         self.chars = np.zeros((rows, cols), np.uint8)
+        self.angle = np.zeros((rows, cols), np.float32)     # sens du pinceau
         self.color = np.zeros((rows, cols, 3), np.float32)
 
     def dist(self, cx, cy):
