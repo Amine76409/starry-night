@@ -96,4 +96,10 @@ def paint(u, v, t, z):
     level = np.clip((glow * 10).astype(int), 0, 9)
     chars = np.where(bright, np.array(list(" .:-=+*o#@"))[level], chars)
 
+    # La lune en croissant
+    moon = (dist(MOON[0], MOON[1]) < MOON[2] * 0.75) & \
+           (dist(MOON[0] + 0.02, MOON[1] - 0.02) > MOON[2] * 0.6)
+    chars = np.where(moon, "@", chars)
+    color = np.where(moon[..., None], np.array((255, 230, 110)), color)
+
     return chars, color
