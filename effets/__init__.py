@@ -4,6 +4,7 @@ from effets.ciel import Ciel
 from effets.etoiles import Etoiles
 from effets.paysage import Collines, Cypres, Village
 from effets.filantes import Filantes
+from effets.fumee import Fumee
 
 COUCHES = [
     Ciel,
@@ -11,5 +12,6 @@ COUCHES = [
     Filantes,
     Collines,
     Village,
+    Fumee,
     Cypres,
 ]
