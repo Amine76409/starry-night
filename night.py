@@ -121,4 +121,12 @@ def paint(u, v, t, z):
     chars = np.where(steeple, "A", chars)
     color = np.where(steeple[..., None], np.array((60, 70, 110)), color)
 
+    # 5) Le cyprès (la grande "flamme" sombre à gauche)
+    width = 0.075 * np.clip((Y - 0.04) / 0.96, 0, 1) ** 0.8
+    width = width * (1 + 0.25 * np.sin(Y * 40 + t * 0.8))
+    cypress = np.abs(X - 0.16 - 0.02 * np.sin(Y * 12 + t * 0.5)) < width
+    tree_wave = 0.5 + 0.5 * np.sin(Y * 60 + X * 30 - t * 2)
+    chars = np.where(cypress, np.where(tree_wave > 0.5, ")", "("), chars)
+    color = np.where(cypress[..., None], mix((30, 60, 35), (95, 125, 60), tree_wave), color)
+
     return chars, color
