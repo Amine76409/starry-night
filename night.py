@@ -15,6 +15,7 @@ from grille import Grille
 from monde import Monde
 from reglages import COLS, FOND, FPS, REVEAL_TIME, ROWS, TAILLE_LETTRE
 from rendu import Lettres
+from styles import Style
 
 
 class App:
@@ -29,10 +30,11 @@ class App:
         self.toile.pack()
         # Les touches : chaque lettre lance une action
         self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
-                        "t": self.ecrire, "escape": self.root.destroy,
+                        "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
         self.monde = Monde(COLS, ROWS)
+        self.style = Style()
         self.grille = Grille(COLS, ROWS)
         self.couches = [Couche(self.monde) for Couche in COUCHES]
         self.apparition = self.grille.hasard.random((ROWS, COLS)) * 0.8 + self.grille.Y * 0.2
@@ -93,7 +95,8 @@ class App:
         self.grille.chars[self.apparition > self.monde.t / REVEAL_TIME] = 0
 
     def afficher(self):
-        self.photo.paste(self.lettres.image(self.grille.chars, self.grille.color))
+        color = self.style.appliquer(self.grille.color)
+        self.photo.paste(self.lettres.image(self.grille.chars, color))
 
     def tick(self):
         debut = time.perf_counter()
