@@ -102,4 +102,11 @@ def paint(u, v, t, z):
     chars = np.where(moon, "@", chars)
     color = np.where(moon[..., None], np.array((255, 230, 110)), color)
 
+    # 3) Les collines
+    horizon = 0.70 + 0.04 * np.sin(X * 7) + 0.02 * np.sin(X * 17 + 1)
+    hills = Y > horizon
+    hill_wave = 0.5 + 0.5 * np.sin(X * 40 + Y * 25 - t)
+    chars = np.where(hills, np.where(hill_wave > 0.5, "~", "_"), chars)
+    color = np.where(hills[..., None], mix((20, 40, 70), (50, 80, 110), hill_wave), color)
+
     return chars, color
