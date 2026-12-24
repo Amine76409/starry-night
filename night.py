@@ -5,6 +5,7 @@ Lancer :  python night.py
 Quitter : touche Échap (ou fermer la fenêtre)
 """
 
+import time
 import tkinter as tk
 
 from PIL import ImageTk
@@ -45,10 +46,12 @@ class App:
         self.photo.paste(self.lettres.image(self.grille.chars, self.grille.color))
 
     def tick(self):
+        debut = time.perf_counter()
+        self.monde.avancer()
         self.peindre()
         self.afficher()
-        self.monde.t += 1 / FPS
-        self.root.after(int(1000 / FPS), self.tick)
+        passe = time.perf_counter() - debut
+        self.root.after(max(1, round((1 / FPS - passe) * 1000)), self.tick)
 
 
 if __name__ == "__main__":

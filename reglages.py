@@ -1,7 +1,7 @@
 """Tous les réglages du tableau, au même endroit."""
 
 COLS, ROWS = 170, 56      # taille de l'image en caractères
-FPS = 15                  # images par seconde
+FPS = 30                  # images par seconde
 CHAR_RATIO = 2.0          # un caractère est ~2 fois plus haut que large
 REVEAL_TIME = 3.0         # durée de l'apparition au début (secondes)
 TAILLE_LETTRE = 12        # hauteur des lettres, en pixels
