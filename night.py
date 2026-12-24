@@ -49,3 +49,9 @@ HOUSES = [(x, rng.uniform(0.025, 0.05), rng.uniform(0.78, 0.86))
 def dist(cx, cy):
     """Distance de chaque case au point (cx, cy)."""
     return np.sqrt((PX - cx * ASPECT) ** 2 + (Y - cy) ** 2)
+
+
+def mix(c1, c2, a):
+    """Mélange deux couleurs RGB selon a (0 = c1, 1 = c2)."""
+    a = np.clip(a, 0, 1)[..., None]
+    return np.array(c1) * (1 - a) + np.array(c2) * a
