@@ -2,6 +2,7 @@
 La Nuit étoilée (Van Gogh) en ASCII art animé.
 
 Lancer :  python night.py
+Aide    : touche H
 Quitter : touche Échap (ou fermer la fenêtre)
 """
 
@@ -21,17 +22,30 @@ from souvenirs import Souvenirs
 from styles import Style
 
 
+AIDE = """\
+SOURIS        remue le ciel
+CLIC          étoiles filantes
+CLIC DROIT    nouvelle étoile
+
+P  peinture à l'huile       N  nuit, aube, jour...
+T  écrire dans le ciel      M  neige, pluie, orage
+A  aurore boréale           C  couleurs
+S  musique                  X  photo
+G  GIF animé                F11  plein écran
+H  cacher cette aide        Échap  quitter"""
+
+
 class App:
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("Starry Night — ASCII")
+        self.root.title("Starry Night — H pour l'aide")
         self.root.configure(bg=FOND)
         self.toile = tk.Label(self.root, bd=0, bg=FOND)
         self.toile.pack(expand=True)
         self.huile = False        # False = lettres, True = peinture à l'huile
         self.plein_ecran = False
         # Les touches : chaque lettre lance une action
-        self.touches = {"n": self.changer_heure, "f11": self.changer_ecran, "m": lambda: self.changer("Meteo"),
+        self.touches = {"h": self.changer_aide, "n": self.changer_heure, "f11": self.changer_ecran, "m": lambda: self.changer("Meteo"),
                         "x": lambda: self.dire(self.souvenirs.photo(self.image)),
                         "g": lambda: self.dire(self.souvenirs.filmer()),
                         "p": self.changer_mode, "s": lambda: self.dire(self.musique.basculer(self.monde.t)),
@@ -42,6 +56,8 @@ class App:
         self.musique = Musique()
         self.souvenirs = Souvenirs()
         self.image = None         # la dernière image affichée
+        self.aide = tk.Label(self.root, text=AIDE, justify="left", bg="#0b1230", fg="#ffe9a8",
+                             font=("Consolas", 11), padx=16, pady=12)
         self.monde = None
         self.construire(COLS, ROWS, TAILLE_LETTRE)
         self.toile.bind("<Motion>", self.on_souris)
@@ -96,6 +112,12 @@ class App:
     def changer_mode(self):
         self.huile = not self.huile
         self.dire("peinture à l'huile" if self.huile else "ASCII")
+
+    def changer_aide(self):
+        if self.aide.winfo_ismapped():
+            self.aide.place_forget()
+        else:
+            self.aide.place(x=16, y=16)
 
     def ecrire(self):
         self.couche("Constellation").ecriture = True
