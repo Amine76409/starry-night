@@ -6,12 +6,14 @@ from effets.paysage import Collines, Cypres, Village
 from effets.filantes import Filantes
 from effets.fumee import Fumee
 from effets.lucioles import Lucioles
+from effets.riviere import Riviere
 
 COUCHES = [
     Ciel,
     Etoiles,
     Filantes,
     Collines,
+    Riviere,
     Village,
     Fumee,
     Cypres,

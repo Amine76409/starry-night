@@ -33,7 +33,7 @@ class Village:
     def dessiner(self, g, monde):
         damier = (np.arange(g.cols) + np.arange(g.rows)[:, None]) % 3 == 0
         for x, larg, toit in self.maisons:
-            maison = (np.abs(g.X - x) < larg / 2) & (g.Y > toit) & (g.Y < 0.97)
+            maison = (np.abs(g.X - x) < larg / 2) & (g.Y > toit) & (g.Y < 0.90)
             g.poser(maison, "#", (45, 55, 90))
             # Chaque fenêtre s'allume et s'éteint à son heure
             allumee = np.sin(monde.t * 0.25 + g.X * 90 + np.floor(g.Y * 40) * 2.4) > -0.35
