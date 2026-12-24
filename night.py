@@ -40,3 +40,7 @@ PX = X * ASPECT                       # X corrigé pour avoir des cercles ronds
 
 rng = np.random.default_rng(7)
 REVEAL = rng.random((ROWS, COLS)) * 0.8 + Y * 0.2   # ordre d'apparition des cases
+
+# Maisons du village : (x, largeur, hauteur du toit)
+HOUSES = [(x, rng.uniform(0.025, 0.05), rng.uniform(0.78, 0.86))
+          for x in np.arange(0.30, 0.97, 0.06)]
