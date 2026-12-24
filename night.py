@@ -13,6 +13,7 @@ from PIL import ImageTk
 from effets import COUCHES
 from grille import Grille
 from monde import Monde
+from musique import Musique
 from peinture import Peinture
 from reglages import COLS, FOND, FPS, REVEAL_TIME, ROWS, TAILLE_LETTRE
 from rendu import Lettres
@@ -33,11 +34,13 @@ class App:
         self.toile.pack()
         # Les touches : chaque lettre lance une action
         self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
-                        "p": self.changer_mode, "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
+                        "p": self.changer_mode, "s": lambda: self.dire(self.musique.basculer()),
+                        "t": self.ecrire, "c": lambda: self.dire(self.style.suivant()), "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
         self.monde = Monde(COLS, ROWS)
         self.style = Style()
+        self.musique = Musique()
         self.grille = Grille(COLS, ROWS)
         self.couches = [Couche(self.monde) for Couche in COUCHES]
         self.apparition = self.grille.hasard.random((ROWS, COLS)) * 0.8 + self.grille.Y * 0.2
@@ -47,6 +50,7 @@ class App:
         self.toile.bind("<Button-3>", lambda e: self.prevenir("clic_droit", e))
         self.tick()
         self.root.mainloop()
+        self.musique.arreter()
 
     def on_touche(self, event):
         ciel = self.couche("Constellation")
