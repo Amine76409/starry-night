@@ -112,6 +112,9 @@ def paint(u, v, t, z):
     # 4) Le village : maisons, fenêtres allumées, clocher
     for hx, hw, top in HOUSES:
         house = (np.abs(X - hx) < hw / 2) & (Y > top) & (Y < 0.97)
+        window = house & ((np.arange(COLS) + np.arange(ROWS)[:, None]) % 3 == 0)
         chars = np.where(house, "#", chars)
         color = np.where(house[..., None], np.array((45, 55, 90)), color)
+        chars = np.where(window, "o", chars)
+        color = np.where(window[..., None], np.array((240, 200, 80)), color)
     return chars, color
