@@ -4,6 +4,7 @@ import random
 
 import numpy as np
 
+import lune
 from grille import mix
 from reglages import MOON, STARS
 from rendu import code
@@ -14,6 +15,7 @@ NIVEAUX = np.array([code(c) for c in " .:-=+*o#@"], np.uint8)
 class Etoiles:
     def __init__(self, monde):
         self.liste = list(STARS)
+        self.phase = lune.phase()
         self.ajoutees = []        # (x, y, rayon final, moment de la naissance)
 
     def clic_droit(self, x, y, monde):
@@ -40,7 +42,13 @@ class Etoiles:
         self.lune(g, monde)
 
     def lune(self, g, monde):
-        """La lune en croissant."""
+        """La lune, avec sa vraie forme de ce soir."""
         x, y, r = MOON
-        croissant = (g.dist(x, y) < r * 0.75) & (g.dist(x + 0.02, y - 0.02) > r * 0.6)
-        g.poser(croissant, "@", (255, 230, 110))
+        dx = (g.PX - x * g.aspect) / (r * 0.8)
+        dy = (g.Y - y) / (r * 0.8)
+        disque = dx * dx + dy * dy < 1
+        # La limite entre l'ombre et la lumière est une demi-ellipse
+        limite = np.cos(2 * np.pi * self.phase) * np.sqrt(np.clip(1 - dy * dy, 0, 1))
+        eclaire = dx > limite if self.phase < 0.5 else dx < -limite
+        g.poser(disque, ":", (90, 95, 120))
+        g.poser(disque & eclaire, "@", (255, 230, 110))
