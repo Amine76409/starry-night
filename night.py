@@ -109,4 +109,9 @@ def paint(u, v, t, z):
     chars = np.where(hills, np.where(hill_wave > 0.5, "~", "_"), chars)
     color = np.where(hills[..., None], mix((20, 40, 70), (50, 80, 110), hill_wave), color)
 
+    # 4) Le village : maisons, fenêtres allumées, clocher
+    for hx, hw, top in HOUSES:
+        house = (np.abs(X - hx) < hw / 2) & (Y > top) & (Y < 0.97)
+        chars = np.where(house, "#", chars)
+        color = np.where(house[..., None], np.array((45, 55, 90)), color)
     return chars, color
