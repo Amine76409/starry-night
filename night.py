@@ -29,9 +29,9 @@ class App:
         self.toile.pack()
         # Les touches : chaque lettre lance une action
         self.touches = {"n": self.changer_heure, "m": lambda: self.changer("Meteo"),
+                        "t": self.ecrire, "escape": self.root.destroy,
                         "a": lambda: self.changer("Aurore")}
         self.root.bind("<Key>", self.on_touche)
-        self.root.bind("<Escape>", lambda e: self.root.destroy())
         self.monde = Monde(COLS, ROWS)
         self.grille = Grille(COLS, ROWS)
         self.couches = [Couche(self.monde) for Couche in COUCHES]
@@ -44,12 +44,20 @@ class App:
         self.root.mainloop()
 
     def on_touche(self, event):
+        ciel = self.couche("Constellation")
+        if ciel.ecriture:
+            ciel.lettre(event.keysym, event.char, self.monde)
+            return
         action = self.touches.get(event.keysym.lower())
         if action:
             action()
 
     def changer_heure(self):
         self.dire(self.monde.ambiance.suivante())
+
+    def ecrire(self):
+        self.couche("Constellation").ecriture = True
+        self.dire("écris un mot, puis Entrée")
 
     def couche(self, nom):
         """Retrouve une couche par son nom."""
