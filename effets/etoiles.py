@@ -1,5 +1,7 @@
 """Les étoiles et la lune : un cœur jaune et des halos qui pulsent."""
 
+import random
+
 import numpy as np
 
 from grille import mix
@@ -12,14 +14,24 @@ NIVEAUX = np.array([code(c) for c in " .:-=+*o#@"], np.uint8)
 class Etoiles:
     def __init__(self, monde):
         self.liste = list(STARS)
+        self.ajoutees = []        # (x, y, rayon final, moment de la naissance)
+
+    def clic_droit(self, x, y, monde):
+        """Clic droit : une nouvelle étoile s'allume."""
+        self.ajoutees.append((x, y, random.uniform(0.018, 0.035), monde.t))
+        self.ajoutees = self.ajoutees[-30:]
 
     def dessiner(self, g, monde):
+        # Les nouvelles étoiles grandissent d'un coup, puis se calment
+        neuves = [(x, y, r * (min(1, (monde.t - ne) * 3) + 1.5 * np.exp(-(monde.t - ne) * 3)))
+                  for x, y, r, ne in self.ajoutees]
         glow = np.zeros_like(g.X)
-        for x, y, r in self.liste + [MOON]:
-            d = g.dist(x, y)
+        for x, y, r in self.liste + neuves + [MOON]:
+            zone = g.zone(x, y, r * 2.6)
+            d = np.hypot(g.PX[zone] - x * g.aspect, g.Y[zone] - y)
             rings = 0.5 + 0.5 * np.sin(d * 120 - monde.t * 3)
             halo = np.clip(1 - d / (r * 2.6), 0, 1) ** 0.7
-            glow = np.maximum(glow, halo * (0.55 + 0.45 * rings))
+            glow[zone] = np.maximum(glow[zone], halo * (0.55 + 0.45 * rings))
         g.color[:] = mix(g.color, (240, 215, 90), glow * 1.3)
         niveau = np.clip((glow * 10).astype(int), 0, 9)
         fort = glow > 0.45

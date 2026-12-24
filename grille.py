@@ -29,6 +29,13 @@ class Grille:
         """Distance de chaque case au point (cx, cy)."""
         return np.hypot(self.PX - cx * self.aspect, self.Y - cy)
 
+    def zone(self, x, y, rayon):
+        """Le petit rectangle de cases autour d'un point : plus rapide."""
+        c, l = x * self.cols, y * self.rows
+        rc, rl = rayon / self.aspect * self.cols + 1, rayon * self.rows + 1
+        return (slice(max(0, int(l - rl)), max(0, int(l + rl) + 1)),
+                slice(max(0, int(c - rc)), max(0, int(c + rc) + 1)))
+
     def case(self, x, y):
         """La case (ligne, colonne) d'un point, ou None s'il est dehors."""
         ligne, colonne = int(y * self.rows), int(x * self.cols)

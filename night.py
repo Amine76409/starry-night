@@ -35,6 +35,7 @@ class App:
         self.toile.bind("<Motion>", self.on_souris)
         self.toile.bind("<Leave>", self.on_sortie)
         self.toile.bind("<Button-1>", lambda e: self.prevenir("clic", e))
+        self.toile.bind("<Button-3>", lambda e: self.prevenir("clic_droit", e))
         self.tick()
         self.root.mainloop()
 
