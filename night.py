@@ -92,4 +92,8 @@ def paint(u, v, t, z):
         halo = np.clip(1 - d / (r * 2.6), 0, 1) ** 0.7
         glow = np.maximum(glow, halo * (0.55 + 0.45 * rings))
     color = mix(color, (240, 215, 90), glow * 1.3)
+    bright = glow > 0.45
+    level = np.clip((glow * 10).astype(int), 0, 9)
+    chars = np.where(bright, np.array(list(" .:-=+*o#@"))[level], chars)
+
     return chars, color
