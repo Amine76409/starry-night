@@ -2,9 +2,13 @@
 
 import time
 
+from vent import Vent
+
 
 class Monde:
-    def __init__(self):
+    def __init__(self, cols, rows):
+        self.vent = Vent(cols, rows)
+        self.souris = None    # position de la souris (0 à 1), ou None
         self.debut = time.perf_counter()
         self.t = 0.0          # temps écoulé, en secondes
         self.dt = 0.0         # temps depuis l'image d'avant
@@ -14,3 +18,12 @@ class Monde:
         t = time.perf_counter() - self.debut
         self.dt = min(t - self.t, 0.1)
         self.t = t
+        self.vent.avancer(self.dt)
+
+    def bouger_souris(self, x, y):
+        """La souris traverse le tableau : elle fait du vent."""
+        if self.souris and self.dt > 0:
+            vx = (x - self.souris[0]) * self.vent.w / max(self.dt, 0.02)
+            vy = (y - self.souris[1]) * self.vent.h / max(self.dt, 0.02)
+            self.vent.pousser(x, y, vx * 0.35, vy * 0.35)
+        self.souris = (x, y)

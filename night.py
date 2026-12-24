@@ -28,12 +28,21 @@ class App:
         self.toile = tk.Label(self.root, image=self.photo, bd=0, bg=FOND)
         self.toile.pack()
         self.root.bind("<Escape>", lambda e: self.root.destroy())
-        self.monde = Monde()
+        self.monde = Monde(COLS, ROWS)
         self.grille = Grille(COLS, ROWS)
         self.couches = [Couche(self.monde) for Couche in COUCHES]
         self.apparition = self.grille.hasard.random((ROWS, COLS)) * 0.8 + self.grille.Y * 0.2
+        self.toile.bind("<Motion>", self.on_souris)
+        self.toile.bind("<Leave>", self.on_sortie)
         self.tick()
         self.root.mainloop()
+
+    def on_souris(self, event):
+        self.monde.bouger_souris(event.x / self.toile.winfo_width(),
+                                 event.y / self.toile.winfo_height())
+
+    def on_sortie(self, event):
+        self.monde.souris = None
 
     def peindre(self):
         """Dessine toutes les couches, de la plus loin à la plus proche."""

@@ -14,7 +14,7 @@ from reglages import COLS, ROWS
 IMAGES = 40
 
 if __name__ == "__main__":
-    monde, grille = Monde(), Grille(COLS, ROWS)
+    monde, grille = Monde(COLS, ROWS), Grille(COLS, ROWS)
     total = 0
     for Couche in COUCHES:
         couche = Couche(monde)
