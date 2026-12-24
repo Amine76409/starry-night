@@ -78,4 +78,8 @@ def paint(u, v, t, z):
         uu = cx * ASPECT + c * dx - s * dy
         vv = cy + s * dx + c * dy
 
+    phase = vv * 45 + np.sin(uu * 4 + t * 0.3) * 1.5 - t * 1.5
+    wave = 0.5 + 0.5 * np.sin(phase)
+    chars = stroke_chars(phase)
+    color = mix((25, 55, 135), (100, 155, 230), wave)
     return chars, color
