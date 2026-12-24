@@ -44,13 +44,22 @@ class Cypres:
     """La grande flamme sombre à gauche."""
 
     def __init__(self, monde):
-        pass
+        self.pli = self.vitesse = 0.0
 
     def dessiner(self, g, monde):
         t = monde.t
+        self.balancer(monde)
         largeur = 0.075 * np.clip((g.Y - 0.04) / 0.96, 0, 1) ** 0.8
         largeur = largeur * (1 + 0.25 * np.sin(g.Y * 40 + t * 0.8))
-        arbre = np.abs(g.X - 0.16 - 0.02 * np.sin(g.Y * 12 + t * 0.5)) < largeur
+        arbre = np.abs(g.X - 0.16 - 0.02 * np.sin(g.Y * 12 + t * 0.5) - self.pli * (1 - g.Y) ** 2) < largeur
         wave = 0.5 + 0.5 * np.sin(g.Y * 60 + g.X * 30 - t * 2)
         lettres = np.where(wave > 0.5, code(")"), code("("))
         g.poser(arbre, lettres, mix((30, 60, 35), (95, 125, 60), wave) * monde.ambiance.sol)
+
+    def balancer(self, monde):
+        """L'arbre plie dans le vent, puis revient comme un ressort."""
+        vent = monde.vent
+        zone = vent.u[: vent.h // 2, int(vent.w * 0.08): int(vent.w * 0.26)]
+        force = float(zone.mean()) * 0.05 - self.pli * 30 - self.vitesse * 2.5
+        self.vitesse += force * monde.dt
+        self.pli = float(np.clip(self.pli + self.vitesse * monde.dt, -0.12, 0.12))
