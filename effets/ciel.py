@@ -27,7 +27,13 @@ class Ciel:
 
     def dessiner(self, g, monde):
         t = monde.t
-        u, v = tordre(g.PX, g.Y, g.aspect, t)
+        u, v = g.PX, g.Y
+        vent = monde.vent
+        if not vent.calme:
+            # Le vent a déplacé la peinture : on lit le ciel un peu plus loin
+            u = u + vent.agrandir(vent.dx, g.cols) / vent.w * g.aspect
+            v = v + vent.agrandir(vent.dy, g.cols) / vent.h
+        u, v = tordre(u, v, g.aspect, t)
         phase = v * 45 + np.sin(u * 4 + t * 0.3) * 1.5 - t * 1.5
         wave = 0.5 + 0.5 * np.sin(phase)
 
