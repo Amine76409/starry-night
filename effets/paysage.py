@@ -11,6 +11,8 @@ def ligne_horizon(x):
 
 
 class Collines:
+    PROCHE = 0.02
+
     def __init__(self, monde):
         pass
 
@@ -24,6 +26,8 @@ class Collines:
 
 class Village:
     """Les maisons, les fenêtres allumées et le clocher."""
+
+    PROCHE = 0.03
 
     def __init__(self, monde):
         hasard = np.random.default_rng(7)
@@ -47,6 +51,8 @@ class Village:
 
 class Cypres:
     """La grande flamme sombre à gauche."""
+
+    PROCHE = 0.06
 
     def __init__(self, monde):
         self.pli = self.vitesse = 0.0

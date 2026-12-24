@@ -9,6 +9,8 @@ LONGUEUR = 14
 
 
 class Constellation:
+    PROCHE = 0.016
+
     def __init__(self, monde):
         self.texte = ""
         self.points = np.zeros((0, 4), np.float32)       # x, y, hasard, naissance

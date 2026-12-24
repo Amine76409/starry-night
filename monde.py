@@ -10,6 +10,7 @@ class Monde:
     def __init__(self, cols, rows):
         self.vent = Vent(cols, rows)
         self.ambiance = Ambiance()
+        self.camera = 0.0     # -1 = on regarde à gauche, 1 = à droite
         self.souris = None    # position de la souris (0 à 1), ou None
         self.debut = time.perf_counter()
         self.t = 0.0          # temps écoulé, en secondes
@@ -22,6 +23,8 @@ class Monde:
         self.t = t
         self.vent.avancer(self.dt)
         self.ambiance.avancer(self.dt)
+        but = (self.souris[0] - 0.5) * 2 if self.souris else 0.0
+        self.camera += (but - self.camera) * min(1, self.dt * 3)
 
     def bouger_souris(self, x, y):
         """La souris traverse le tableau : elle fait du vent."""

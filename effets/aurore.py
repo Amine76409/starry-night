@@ -4,6 +4,8 @@ import numpy as np
 
 
 class Aurore:
+    PROCHE = 0.008
+
     def __init__(self, monde):
         self.but = self.force = 0.0
 

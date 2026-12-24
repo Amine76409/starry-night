@@ -13,6 +13,8 @@ NIVEAUX = np.array([code(c) for c in " .:-=+*o#@"], np.uint8)
 
 
 class Etoiles:
+    PROCHE = 0.012
+
     def __init__(self, monde):
         self.liste = list(STARS)
         self.phase = lune.phase()

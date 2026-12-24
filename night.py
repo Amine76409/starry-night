@@ -92,11 +92,13 @@ class App:
         y = event.y / self.toile.winfo_height()
         for couche in self.couches:
             if hasattr(couche, action):
-                getattr(couche, action)(x, y, self.monde)
+                decalage = getattr(couche, "PROCHE", 0) * self.monde.camera
+                getattr(couche, action)(x + decalage, y, self.monde)
 
     def peindre(self):
         """Dessine toutes les couches, de la plus loin à la plus proche."""
         for couche in self.couches:
+            self.grille.decaler(getattr(couche, "PROCHE", 0) * self.monde.camera)
             couche.dessiner(self.grille, self.monde)
         # Apparition progressive au début
         self.grille.chars[self.apparition > self.monde.t / REVEAL_TIME] = 0

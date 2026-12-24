@@ -4,6 +4,7 @@ import random
 
 
 class Fumee:
+    PROCHE = 0.03
     CHEMINEES = [(0.36, 0.80), (0.66, 0.79), (0.84, 0.80)]
 
     def __init__(self, monde):
