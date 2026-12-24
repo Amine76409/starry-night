@@ -34,6 +34,7 @@ class App:
         self.apparition = self.grille.hasard.random((ROWS, COLS)) * 0.8 + self.grille.Y * 0.2
         self.toile.bind("<Motion>", self.on_souris)
         self.toile.bind("<Leave>", self.on_sortie)
+        self.toile.bind("<Button-1>", lambda e: self.prevenir("clic", e))
         self.tick()
         self.root.mainloop()
 
@@ -43,6 +44,14 @@ class App:
 
     def on_sortie(self, event):
         self.monde.souris = None
+
+    def prevenir(self, action, event):
+        """Prévient toutes les couches qui s'intéressent à ce clic."""
+        x = event.x / self.toile.winfo_width()
+        y = event.y / self.toile.winfo_height()
+        for couche in self.couches:
+            if hasattr(couche, action):
+                getattr(couche, action)(x, y, self.monde)
 
     def peindre(self):
         """Dessine toutes les couches, de la plus loin à la plus proche."""
