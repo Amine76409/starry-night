@@ -82,4 +82,6 @@ def paint(u, v, t, z):
     wave = 0.5 + 0.5 * np.sin(phase)
     chars = stroke_chars(phase)
     color = mix((25, 55, 135), (100, 155, 230), wave)
+    color = mix(color, (170, 205, 235), (wave - 0.8) * 4)   # reflets clairs
+
     return chars, color
