@@ -44,3 +44,8 @@ REVEAL = rng.random((ROWS, COLS)) * 0.8 + Y * 0.2   # ordre d'apparition des cas
 # Maisons du village : (x, largeur, hauteur du toit)
 HOUSES = [(x, rng.uniform(0.025, 0.05), rng.uniform(0.78, 0.86))
           for x in np.arange(0.30, 0.97, 0.06)]
+
+
+def dist(cx, cy):
+    """Distance de chaque case au point (cx, cy)."""
+    return np.sqrt((PX - cx * ASPECT) ** 2 + (Y - cy) ** 2)
