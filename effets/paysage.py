@@ -35,7 +35,11 @@ class Village:
         for x, larg, toit in self.maisons:
             maison = (np.abs(g.X - x) < larg / 2) & (g.Y > toit) & (g.Y < 0.97)
             g.poser(maison, "#", (45, 55, 90))
-            g.poser(maison & damier, "o", (240, 200, 80))
+            # Chaque fenêtre s'allume et s'éteint à son heure
+            allumee = np.sin(monde.t * 0.25 + g.X * 90 + np.floor(g.Y * 40) * 2.4) > -0.35
+            g.poser(maison & damier, "o", (70, 80, 110))
+            vacille = 0.92 + 0.08 * np.sin(monde.t * 9 + x * 50)
+            g.poser(maison & damier & allumee, "o", np.array((255, 205, 85)) * vacille)
         clocher = (np.abs(g.X - 0.56) < 0.006 + (g.Y - 0.60) * 0.05) & (g.Y > 0.60) & (g.Y < 0.85)
         g.poser(clocher, "A", (60, 70, 110))
 
